@@ -69,6 +69,12 @@ def main():
     # character count is the line's character count.
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
+    # Read back and prove the file holds exactly the line, byte for byte:
+    # a stray newline or encoding slip would change the judged text.
+    with open(path, "rb") as f:
+        written = f.read()
+    if written != text.encode("utf-8"):
+        raise SystemExit("entry.txt does not match the line byte for byte")
     return 0
 
 
